@@ -87,3 +87,8 @@ header.weaver-gnb [role="link"][aria-disabled="true"] {
   font: inherit;
   cursor: pointer;
 }
+
+/* 제품 메뉴 이름: 영문 대문자(AI · GPU)가 한글보다 20% 낮아 그 줄만 작아 보이므로, 영문 글자에만 112%를 적용해 한글 높이에 맞춤.
+   unicode-range가 영문 · 숫자만 덮어 줄 높이 · 한글 · 간격은 그대로(공백 · 한글은 다음 글꼴인 Pretendard가 그림). */
+@font-face{font-family:"Weaver Menu Latin";src:url(weaver-pretendard.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0030-0039,U+0041-005A,U+0061-007A;size-adjust:112%}
+header.weaver-gnb .weaver-gnb-primary>a>span{font-family:"Weaver Menu Latin",Pretendard,sans-serif}
