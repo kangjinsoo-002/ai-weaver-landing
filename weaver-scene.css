@@ -1,0 +1,47 @@
+/* 제품 히어로 · 3D 장면
+   2027 탁상 캘린더 '새 방향' 브랜드 면의 Blender 실사 렌더(글자 없는 원본)를 히어로 배경으로 깔고,
+   렌더 위의 표지(01 나눔 등)는 그림이 아니라 글자로 다시 올립니다.
+   --lead: 렌더 왼쪽의 빈 부분 중 글 칸 밑으로 들어가는 비율(표지가 글과 겹치지 않는 범위)
+   --m-w, --m-x: 좁은 화면에서 렌더를 얼마나 키우고 왼쪽으로 옮길지 */
+.reference-hero.scene-hero{--lead:.28;--m-w:140%;--m-x:-40%;display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);align-items:center;padding:64px 0 0 max(40px,calc((100% - 1200px)/2));min-height:0;background:var(--scene-bg,#111);text-align:left;overflow:hidden;position:relative;isolation:isolate}
+.scene-hero .reference-header-space{display:none}
+.scene-hero .reference-hero-content{grid-column:1;grid-row:1;position:relative;z-index:2;align-items:flex-start;gap:40px;padding:56px 0}
+.scene-hero .reference-lockup{justify-content:flex-start}
+.scene-hero .reference-hero-message{align-items:flex-start;gap:14px}
+.scene-hero .scene-category{margin:0;font-size:18px;font-weight:650;line-height:1.35;letter-spacing:-.015em;color:color-mix(in srgb,var(--accent) 72%,#fff)}
+.scene-hero h1{font-size:clamp(40px,4.1vw,58px);line-height:1.16;text-wrap:balance}
+.scene-hero .reference-hero-description{font-size:19px;font-weight:500;line-height:1.6;color:rgba(255,255,255,.76)}
+.scene-hero .reference-hero-actions{justify-content:flex-start;padding-top:0}
+.scene-legend{list-style:none;margin:-8px 0 0;padding:0;display:grid;gap:2px;width:100%;max-width:460px;border-top:1px solid rgba(255,255,255,.14)}
+.scene-legend li{display:grid;grid-template-columns:34px minmax(0,1fr);padding:10px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:15px;line-height:1.5;color:rgba(255,255,255,.66)}
+.scene-legend li span{font-size:12.5px;font-weight:700;letter-spacing:.04em;line-height:1.8;color:color-mix(in srgb,var(--accent) 72%,#fff);font-variant-numeric:tabular-nums}
+.scene-legend b{font-weight:650;color:#fff;margin-right:8px}
+
+.scene-stage{grid-column:2;grid-row:1;position:relative;z-index:1;align-self:end;justify-self:end;width:min(calc(100% / (1 - var(--lead))),calc(max(620px,100svh - 64px) * 1.4144));aspect-ratio:1123/794;container-type:inline-size}
+.scene-stage img{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 calc(var(--lead) * 100%));mask-image:linear-gradient(90deg,transparent 0,#000 calc(var(--lead) * 100%));animation:scene-in 1.2s cubic-bezier(.2,.7,.2,1) both}
+.scene-stage svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.scene-stage svg path{fill:none;stroke:#fff;stroke-opacity:.8;stroke-width:1;vector-effect:non-scaling-stroke;stroke-dasharray:60;stroke-dashoffset:60;animation:scene-draw .7s ease forwards;animation-delay:calc(.7s + var(--i,0) * .14s)}
+.scene-stage svg circle{fill:#0a1730;stroke:#fff;stroke-width:1.4;vector-effect:non-scaling-stroke;opacity:0;animation:scene-fade .4s ease forwards;animation-delay:calc(.7s + var(--i,0) * .14s)}
+.scene-pin{position:absolute;display:inline-flex;align-items:center;gap:.5em;height:1.92em;padding:0 .62em;box-sizing:border-box;border-radius:.54em;background:rgba(10,20,38,.72);box-shadow:inset 0 0 0 1px rgba(255,255,255,.36),inset 0 1px 0 rgba(255,255,255,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-size:max(11px,1.16cqw);font-weight:700;line-height:1;letter-spacing:-.01em;color:#fff;white-space:nowrap;opacity:0;translate:0 .4em;animation:scene-pin .55s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(.8s + var(--i,0) * .14s)}
+.scene-pin b{font-size:.885em;letter-spacing:.04em;font-variant-numeric:tabular-nums;color:color-mix(in srgb,var(--accent) 70%,#fff)}
+.scene-pin.plain{background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0;font-size:max(11px,1.11cqw)}
+@keyframes scene-in{from{opacity:0;scale:1.03}to{opacity:1;scale:1}}
+@keyframes scene-pin{to{opacity:1;translate:0 0}}
+@keyframes scene-draw{to{stroke-dashoffset:0}}
+@keyframes scene-fade{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){
+  .scene-stage img,.scene-stage svg path,.scene-stage svg circle,.scene-pin{animation:none;opacity:1;translate:none;stroke-dashoffset:0}
+}
+
+@media (max-width:1100px){
+  .reference-hero.scene-hero{grid-template-columns:minmax(0,400px) minmax(0,1fr);padding-left:40px}
+}
+@media (max-width:860px){
+  .reference-hero.scene-hero{grid-template-columns:minmax(0,1fr);padding:64px 0 0}
+  .scene-hero .reference-hero-content{padding:40px 20px 8px;gap:28px}
+  .scene-hero h1{font-size:36px}
+  .scene-hero .reference-hero-description{font-size:17px}
+  .scene-hero .reference-hero-actions{width:100%}
+  .scene-stage{grid-column:1;grid-row:2;justify-self:start;width:var(--m-w);margin-left:var(--m-x)}
+  .scene-stage img{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 18%);mask-image:linear-gradient(180deg,transparent 0,#000 18%)}
+}
