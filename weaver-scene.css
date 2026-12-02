@@ -1,22 +1,35 @@
 /* 제품 히어로 · 3D 장면
    2027 탁상 캘린더 '새 방향' 브랜드 면의 Blender 실사 렌더(글자 없는 원본)를 히어로 배경으로 깔고,
    렌더 위의 표지(01 나눔 등)는 그림이 아니라 글자로 다시 올립니다.
+   글자 위계는 캘린더 소개면을 따릅니다: 이름(작게) → 정의(색) → 제목 → 설명 → 목록.
    --lead: 렌더 왼쪽의 빈 부분 중 글 칸 밑으로 들어가는 비율(표지가 글과 겹치지 않는 범위)
    --m-w, --m-x: 좁은 화면에서 렌더를 얼마나 키우고 왼쪽으로 옮길지 */
-.reference-hero.scene-hero{--lead:.28;--m-w:140%;--m-x:-40%;display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);align-items:center;padding:64px 0 0 max(40px,calc((100% - 1200px)/2));min-height:0;background:var(--scene-bg,#111);text-align:left;overflow:hidden;position:relative;isolation:isolate}
+.reference-hero.scene-hero{--lead:.28;--m-w:140%;--m-x:-40%;--ref-symbol:36px;display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);align-items:center;padding:64px 0 0 max(40px,calc((100% - 1200px)/2));min-height:0;background:var(--scene-bg,#111);text-align:left;overflow:hidden;position:relative;isolation:isolate}
 .scene-hero .reference-header-space{display:none}
-.scene-hero .reference-hero-content{grid-column:1;grid-row:1;position:relative;z-index:2;align-items:flex-start;gap:40px;padding:56px 0}
-.scene-hero .reference-lockup{justify-content:flex-start}
-.scene-hero .reference-hero-message{align-items:flex-start;gap:14px}
-.scene-hero .scene-category{margin:0;font-size:18px;font-weight:650;line-height:1.35;letter-spacing:-.015em;color:color-mix(in srgb,var(--accent) 72%,#fff)}
-.scene-hero h1{font-size:clamp(40px,4.1vw,58px);line-height:1.16;text-wrap:balance}
-.scene-hero .reference-hero-description{font-size:19px;font-weight:500;line-height:1.6;color:rgba(255,255,255,.76)}
-.scene-hero .reference-hero-actions{justify-content:flex-start;padding-top:0}
-.scene-legend{list-style:none;margin:-8px 0 0;padding:0;display:grid;gap:2px;width:100%;max-width:460px;border-top:1px solid rgba(255,255,255,.14)}
-.scene-legend li{display:grid;grid-template-columns:34px minmax(0,1fr);padding:10px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:15px;line-height:1.5;color:rgba(255,255,255,.66)}
-.scene-legend li span{font-size:12.5px;font-weight:700;letter-spacing:.04em;line-height:1.8;color:color-mix(in srgb,var(--accent) 72%,#fff);font-variant-numeric:tabular-nums}
-.scene-legend b{font-weight:650;color:#fff;margin-right:8px}
+.scene-hero .reference-hero-content{grid-column:1;grid-row:1;position:relative;z-index:2;align-items:flex-start;gap:0;padding:64px 0}
 
+/* 이름 */
+.scene-hero .reference-lockup{justify-content:flex-start;gap:10px}
+.scene-hero .reference-product-name{font-size:22px;letter-spacing:-.02em}
+
+/* 정의 · 제목 · 설명 */
+.scene-hero .reference-hero-message{align-items:flex-start;gap:0;margin-top:28px}
+.scene-hero .scene-category{margin:0;font-size:17px;font-weight:600;line-height:1.4;letter-spacing:-.01em;color:color-mix(in srgb,var(--accent) 70%,#fff)}
+.scene-hero h1{margin-top:12px;font-size:clamp(36px,3.3vw,48px);font-weight:700;line-height:1.18;letter-spacing:-.035em;max-width:11.5em;text-wrap:balance}
+.scene-hero .reference-hero-description{margin-top:18px;max-width:30em;font-size:17px;font-weight:450;line-height:1.65;letter-spacing:-.012em;color:rgba(255,255,255,.72)}
+
+/* 버튼 */
+.scene-hero .reference-hero-actions{justify-content:flex-start;padding-top:0;margin-top:32px;gap:10px}
+.scene-hero .detail-primary,.scene-hero .detail-secondary{min-height:52px;padding:13px 22px;border-radius:12px;font-size:15.5px;gap:10px}
+
+/* 단계 */
+.scene-legend{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;width:100%;max-width:480px}
+.scene-legend li{display:grid;grid-template-columns:28px minmax(0,1fr);padding:13px 0 14px;border-top:1px solid rgba(255,255,255,.14)}
+.scene-legend li span{font-size:12px;font-weight:700;letter-spacing:.04em;line-height:1.65;color:color-mix(in srgb,var(--accent) 70%,#fff);font-variant-numeric:tabular-nums}
+.scene-legend p{margin:0;font-size:13.5px;line-height:1.5;color:rgba(255,255,255,.6)}
+.scene-legend b{display:block;margin-bottom:2px;font-size:15px;font-weight:650;letter-spacing:-.015em;color:#fff}
+
+/* 장면 */
 .scene-stage{grid-column:2;grid-row:1;position:relative;z-index:1;align-self:end;justify-self:end;width:min(calc(100% / (1 - var(--lead))),calc(max(620px,100svh - 64px) * 1.4144));aspect-ratio:1123/794;container-type:inline-size}
 .scene-stage img{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 calc(var(--lead) * 100%));mask-image:linear-gradient(90deg,transparent 0,#000 calc(var(--lead) * 100%));animation:scene-in 1.2s cubic-bezier(.2,.7,.2,1) both}
 .scene-stage svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
@@ -35,13 +48,19 @@
 
 @media (max-width:1100px){
   .reference-hero.scene-hero{grid-template-columns:minmax(0,400px) minmax(0,1fr);padding-left:40px}
+  .scene-legend{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:860px){
-  .reference-hero.scene-hero{grid-template-columns:minmax(0,1fr);padding:64px 0 0}
-  .scene-hero .reference-hero-content{padding:40px 20px 8px;gap:28px}
-  .scene-hero h1{font-size:36px}
-  .scene-hero .reference-hero-description{font-size:17px}
-  .scene-hero .reference-hero-actions{width:100%}
+  .reference-hero.scene-hero{--ref-symbol:32px;grid-template-columns:minmax(0,1fr);padding:64px 0 0}
+  .scene-hero .reference-hero-content{padding:40px 20px 8px}
+  .scene-hero .reference-product-name{font-size:20px}
+  .scene-hero .reference-hero-message{margin-top:24px}
+  .scene-hero .scene-category{font-size:15px}
+  .scene-hero h1{margin-top:10px;font-size:32px}
+  .scene-hero .reference-hero-description{margin-top:14px;font-size:16px}
+  .scene-hero .reference-hero-actions{width:100%;margin-top:26px}
+  .scene-hero .detail-primary,.scene-hero .detail-secondary{flex:1 1 0;padding:13px 12px}
+  .scene-legend{margin-top:32px;max-width:none}
   .scene-stage{grid-column:1;grid-row:2;justify-self:start;width:var(--m-w);margin-left:var(--m-x)}
   .scene-stage img{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 18%);mask-image:linear-gradient(180deg,transparent 0,#000 18%)}
 }
